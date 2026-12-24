@@ -780,6 +780,7 @@ void() Touch_Projectile =
 			// Straight away make projectiles vanish
 			self.nextthink = time + 2 + random();
 			self.ltime = self.nextthink;
+			self.height = 0;		// Not an explosion, model_fade can remove it
 			self.think = model_fade;	
 			return;
 		}
@@ -1960,6 +1961,7 @@ void(vector org, vector dir, vector avel, float proj_type) Launch_Grenade =
 		newmis.think = model_fade;
 		newmis.nextthink = time + random() + LIFE_SHELLS;
 		newmis.ltime = newmis.nextthink;
+		newmis.height = 0;		// Not an explosion, model_fade can remove it
 	}
 	
 	// These projectile fly like grenades but are really spikes!
